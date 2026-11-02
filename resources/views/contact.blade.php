@@ -1,114 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layout.app')
+@section('content')
+    <section class="mt-6 px-4 md:px-8">
+        <div class="grid lg:grid-cols-2 gap-8 items-start max-w-7xl max-lg:max-w-3xl mx-auto">
+            <div class="bg-gray-50 rounded-lg p-6 shadow-xs border border-slate-300">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Get in touch</h2>
+                <p class="text-slate-600 text-base leading-relaxed">Feel free to contact us and we
+                    will
+                    get back to you as soon as possible</p>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    @vite('resources/css/app.css')
-    <title>Contact</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+                <form class="mt-8 space-y-4">
+                    <div>
+                        <label for="name" class="mb-2 text-slate-900 font-medium text-sm inline-block">Name</label>
+                        <input type="text" id="name" name="name" placeholder="John doe"
+                            class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600" />
+                    </div>
+                    <div>
+                        <label for="email" class="mb-2 text-slate-900 font-medium text-sm inline-block">Email</label>
+                        <input type="email" id="email" name="email" placeholder="john@readymadeui.com"
+                            class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600" />
+                    </div>
+                    <div>
+                        <label for="phone" class="mb-2 text-slate-900 font-medium text-sm inline-block">Phone
+                            number</label>
+                        <input type="number" name="phone" placeholder="+11800-259-854"
+                            class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600" />
+                    </div>
+                    <div>
+                        <label for="message" class="mb-2 text-slate-900 font-medium text-sm inline-block">Message</label>
+                        <textarea placeholder="Write message" rows="5" type="text" id="message" name="message"
+                            class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600"></textarea>
+                    </div>
 
-<body>
-    <nav class="flex py-2 px-4 md:px-8 bg-white border-b border-slate-300 dark:border-neutral-700 dark:bg-neutral-900 min-h-[68px] relative z-20"
-        aria-label="Main navigation">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-4 w-full">
-            <a href="#"
-                class="min-w-9 inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">
-                <span class="sr-only">Your Company</span>
-                <img src="https://readymadeui.com/logo-alt.svg" alt="readymadeui logo" class="h-9 w-auto" />
-            </a>
+                    <button type="submit"
+                        class="w-full mt-2 py-2.5 px-4 text-sm rounded-md font-semibold cursor-pointer text-white border border-blue-600 bg-blue-600 hover:bg-blue-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Send
+                        message</button>
+                </form>
+            </div>
 
-            <div id="collapseMenu" tabindex="-1"
-                class="hidden lg:block max-lg:bg-white dark:max-lg:bg-neutral-900 max-lg:border-l max-lg:border-slate-300 dark:max-lg:border-neutral-700 max-lg:w-1/2 max-lg:fixed max-lg:top-0 max-lg:right-0 max-lg:h-full max-lg:shadow-md max-lg:overflow-auto max-sm:w-full z-50 outline-none">
+            <div class="space-y-8">
+                <div class="bg-white rounded-lg p-6 shadow-xs border border-slate-300">
+                    <h3 class="text-lg font-semibold text-slate-900 mb-8">Contact Information</h3>
 
-                <div
-                    class="py-2 px-4 flex justify-between items-center border-b border-slate-300 sticky top-0 bg-white dark:border-neutral-700 dark:bg-neutral-900 lg:hidden max-lg:min-h-[68px]">
-                    <a href="#"
-                        class="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">
-                        <span class="sr-only">Your Company</span>
-                        <img src="https://readymadeui.com/logo-alt.svg" alt="readymadeui logo" class="h-9 w-auto" />
-                    </a>
-                    <button type="button" aria-controls="collapseMenu" id="toggleClose"
-                        class="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">
-                        <span class="sr-only">Close main menu</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-slate-900 dark:fill-slate-50"
-                            aria-hidden="true" viewBox="0 0 329.269 329">
-                            <path
-                                d="M194.8 164.77 323.013 36.555c8.343-8.34 8.343-21.825 0-30.164-8.34-8.34-21.825-8.34-30.164 0L164.633 134.605 36.422 6.391c-8.344-8.34-21.824-8.34-30.164 0-8.344 8.34-8.344 21.824 0 30.164l128.21 128.215L6.259 292.984c-8.344 8.34-8.344 21.825 0 30.164a21.27 21.27 0 0 0 15.082 6.25c5.46 0 10.922-2.09 15.082-6.25l128.21-128.214 128.216 128.214a21.27 21.27 0 0 0 15.082 6.25c5.46 0 10.922-2.09 15.082-6.25 8.343-8.34 8.343-21.824 0-30.164zm0 0"
-                                data-original="#000000" />
-                        </svg>
-                    </button>
+                    <div class="space-y-6">
+
+                        <div class="flex items-start space-x-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5 fill-blue-700" viewBox="0 0 32 32"
+                                aria-hidden="true">
+                                <path
+                                    d="M22.56 30a5.2 5.2 0 0 1-2-.41A34.53 34.53 0 0 1 2.4 11.42a5 5 0 0 1 1.06-5.51l3-3a3 3 0 0 1 4.24 0l3.53 3.53a3 3 0 0 1 0 4.24l-1.63 1.65a12.54 12.54 0 0 0 7.07 7.07l1.68-1.67a3 3 0 0 1 4.24 0l3.53 3.53a3 3 0 0 1 0 4.24l-3 3a5 5 0 0 1-3.56 1.5M8.62 4a1 1 0 0 0-.71.29l-3 3a3 3 0 0 0-.64 3.31 32.47 32.47 0 0 0 17.1 17.16 3 3 0 0 0 3.31-.64l3-3a1 1 0 0 0 0-1.42l-3.54-3.53a1 1 0 0 0-1.41 0l-2.12 2.12a1 1 0 0 1-1 .24 14.42 14.42 0 0 1-9.12-9.12 1 1 0 0 1 .24-1l2.12-2.12a1 1 0 0 0 .29-.71 1 1 0 0 0-.29-.7L9.33 4.29A1 1 0 0 0 8.62 4"
+                                    data-original="#000000" />
+                            </svg>
+                            <div>
+                                <h4 class="font-semibold text-blue-700 text-sm mb-2">Phone Number</h4>
+                                <p class="text-slate-600 text-sm">+62 82259831029</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5 text-blue-700 fill-blue-700"
+                                viewBox="0 0 512 512" aria-hidden="true">
+                                <path
+                                    d="M467 76H45C20.137 76 0 96.262 0 121v270c0 24.885 20.285 45 45 45h422c24.655 0 45-20.03 45-45V121c0-24.694-20.057-45-45-45m-6.302 30L287.82 277.967c-8.5 8.5-19.8 13.18-31.82 13.18s-23.32-4.681-31.848-13.208L51.302 106zM30 384.894V127.125L159.638 256.08zM51.321 406l129.587-128.763 22.059 21.943c14.166 14.166 33 21.967 53.033 21.967s38.867-7.801 53.005-21.939l22.087-21.971L460.679 406zM482 384.894 352.362 256.08 482 127.125z"
+                                    data-original="#000000" />
+                            </svg>
+                            <div>
+                                <h4 class="font-semibold text-blue-700 text-sm mb-2">Email Address</h4>
+                                <p class="text-slate-600 text-sm">pieter@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                <ul
-                    class="flex flex-col gap-8 font-semibold text-sm text-slate-900 dark:text-slate-50 lg:flex-row max-lg:p-6 lg:ml-12">
-                    <li>
-                        <a href="/"
-                            class="hover:text-blue-700 dark:hover:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
-                            aria-current="page">Home</a>
-                    </li>
-                    <li>
-                        <a href="/blog"
-                            class="hover:text-blue-700 dark:hover:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">Blog</a>
-                    </li>
-                    <li>
-                        <a href="/about"
-                            class="hover:text-blue-700 dark:hover:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">About</a>
-                    </li>
-                    <li>
-                        <a href="/contact"
-                            class="hover:text-blue-700 dark:hover:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">Contact</a>
-                    </li>
-                </ul>
             </div>
-
-            <div class="flex items-center gap-4 ml-auto">
-                <a href="#"
-                    class="text-slate-900 text-sm font-semibold hover:text-blue-700 dark:text-slate-50 dark:hover:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">Log
-                    in</a>
-                <a href="#"
-                    class="py-2 px-3.5 text-sm rounded-md font-semibold cursor-pointer text-white border border-blue-600 bg-blue-600 hover:bg-blue-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Sign
-                    up</a>
-
-                <button type="button" aria-controls="collapseMenu" aria-expanded="false" aria-haspopup="true"
-                    id="toggleOpen"
-                    class="cursor-pointer lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">
-                    <span class="sr-only">Open main menu</span>
-                    <svg class="size-7 fill-slate-900 dark:fill-slate-50" aria-hidden="true" viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd"
-                            d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                            clip-rule="evenodd"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </nav>
-    <h1>HALAMAN CONTACT</h1>
-    <ul>
-        <li>Email: <a href="mailto:jpieter01@ciputra.ac.id">jpieter01@ciputra.ac.id</a></li>
-        <li>Instagram: <a href="https://www.instagram.com/jovianpieter">www.instagram.com/jovianpieter</a></li>
-        <li>Telepon: (062) 123-456-789</li>
-        <li>Alamat: Jl. Kartini No. 13, Palu</li>
-    </ul>
-</body>
-<footer class="bg-slate-100 dark:bg-neutral-900 py-6 px-4 md:px-8">
-   <div class="flex justify-between items-center flex-col lg:flex-row flex-wrap gap-6 text-center">
-      <p class="text-sm text-slate-600 dark:text-slate-400">© ReadymadeUI. All rights reserved.</p>
-
-      <ul class="flex space-x-6 gap-y-4 max-lg:justify-center flex-wrap text-sm text-slate-600 dark:text-slate-400">
-         <li><a href="#"
-               class="hover:text-slate-900 dark:hover:text-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">Terms
-               of Service</a></li>
-         <li><a href="#"
-               class="hover:text-slate-900 dark:hover:text-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">Privacy
-               Policy</a></li>
-         <li><a href="#"
-               class="hover:text-slate-900 dark:hover:text-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">Contact</a>
-         </li>
-      </ul>
-   </div>
-</footer>
-</html>
+    </section>
+@endsection
