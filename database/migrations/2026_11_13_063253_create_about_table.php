@@ -16,6 +16,7 @@ return new class extends Migration
             $table->String('Title');
             $table->String('Semester');
             $table->String('Progress akademik');
+            $table->timestamps();
         });
     }
 

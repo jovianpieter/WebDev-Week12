@@ -16,6 +16,7 @@ return new class extends Migration
             $table->String('Judul');
             $table->String('Dipublikasikan');
             $table->String('Isi');
+            $table->timestamps();
         });
     }
 

@@ -1,19 +1,16 @@
 <?php
 
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/about', function () {
-    return view('about', ['nama' => "Roblox"]);
-});
+Route::get('/about',[AboutController::class,'HalAbout']);
 
-Route::get('/blog', function () {
-    return view('blog');
-});
+Route::get('/blog',[BlogController::class,'HalBlog']);
 
-Route::get('/contact', function () {
-    return view('contact');
-});
+Route::get('/contact',[ContactController::class,'HalContact']);

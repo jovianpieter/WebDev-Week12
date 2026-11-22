@@ -55,7 +55,6 @@
                                 <p class="text-slate-600 text-sm">+62 82259831029</p>
                             </div>
                         </div>
-
                         <div class="flex items-start space-x-3">
                             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 text-blue-700 fill-blue-700"
                                 viewBox="0 0 512 512" aria-hidden="true">

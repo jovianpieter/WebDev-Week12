@@ -17,6 +17,7 @@ return new class extends Migration
             $table->String('Email');
             $table->String('Phone');
             $table->String('Message');
+            $table->timestamps();
         });
     }
 

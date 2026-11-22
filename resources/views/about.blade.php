@@ -1,10 +1,11 @@
 @extends('layout.app')
 @section('content')
     <main class="flex-grow w-full flex flex-col items-center justify-center p-4 py-12 gap-8">
+        @foreach ($abouts as $about)
         <div class="bg-white border border-slate-200 shadow-sm w-full max-w-2xl rounded-xl p-8 md:p-12 text-center">
-            <h3 class="text-slate-900 text-3xl font-bold mb-4">Tentang Saya</h3>
+            <h3 class="text-slate-900 text-3xl font-bold mb-4">{{ $about->Title }}</h3>
             <p class="text-base text-slate-600 mb-4">
-                Halo! Saya adalah mahasiswa Informatika semester 3 di Universitas Ciputra Makassar.
+                Halo! Saya adalah mahasiswa Informatika semester {{ $about->Semester }} di Universitas Ciputra Makassar.
                 Saya memiliki minat dalam mempelajari kode dan logika pemrograman.
             </p>
             <p class="text-base text-slate-600 mb-8">
@@ -18,14 +19,14 @@
         </div>
         <div class="bg-white border border-slate-200 shadow-sm w-full max-w-sm rounded-lg p-4 sm:p-6">
             <div>
-                <h3 class="text-slate-900 text-base font-bold">Progres Akademik (S1)</h3>
+                <h3 class="text-slate-900 text-base font-bold">Progres Akademik {{ $about->Progress_akademik }}</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-relaxed">
                     Saat ini sedang menempuh perkuliahan untuk mendalami ilmu komputer dan bahasa pemrograman.
                 </p>
             </div>
             <div class="w-full mt-6">
                 <div class="flex mb-2 text-sm text-slate-700 font-semibold">
-                    <p class="flex-1">Semester 3</p>
+                    <p class="flex-1">Semester {{ $about->Semester }}</p>
                     <p>8 Semester</p>
                 </div>
                 <div class="bg-slate-200 rounded-full h-2.5">
@@ -33,5 +34,6 @@
                 </div>
             </div>
         </div>
+        @endforeach
     </main>
 @endsection
