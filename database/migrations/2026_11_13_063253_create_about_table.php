@@ -16,6 +16,10 @@ return new class extends Migration
             $table->String('Title');
             $table->String('Semester');
             $table->String('Progress akademik');
+            $table->foreignId('kampus_id')->constrained(
+                table:'home',
+                indexName:'about_kampus_id'
+            );
             $table->timestamps();
         });
     }

@@ -8,7 +8,7 @@ class AboutController extends Controller
 {
     public function HalAbout()
     {
-        $abouts = About::all();
+        $abouts = About::with('kampus')->get();
         return view('about',compact('abouts'));
     }
 }

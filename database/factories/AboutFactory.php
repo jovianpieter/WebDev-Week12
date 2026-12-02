@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\About;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Home;
 
 /**
  * @extends Factory<About>
@@ -20,7 +21,8 @@ class AboutFactory extends Factory
         return [
             'Title'=>fake()->sentence(),
             'Semester'=>fake()->randomDigitNotNull(),
-            'Progress akademik'=>fake()->numberBetween(1, 3)
+            'Progress akademik'=>fake()->numberBetween(1, 3),
+            'kampus_id'=>Home::factory()
         ];
     }
 }

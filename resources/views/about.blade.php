@@ -5,7 +5,7 @@
         <div class="bg-white border border-slate-200 shadow-sm w-full max-w-2xl rounded-xl p-8 md:p-12 text-center">
             <h3 class="text-slate-900 text-3xl font-bold mb-4">{{ $about->Title }}</h3>
             <p class="text-base text-slate-600 mb-4">
-                Halo! Saya adalah mahasiswa Informatika semester {{ $about->Semester }} di Universitas Ciputra Makassar.
+                Halo! Saya adalah mahasiswa Informatika semester {{ $about->Semester }} di {{ $about->kampus->kampus }}.
                 Saya memiliki minat dalam mempelajari kode dan logika pemrograman.
             </p>
             <p class="text-base text-slate-600 mb-8">
